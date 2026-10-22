@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101714" />
+    <title>Stopwatch</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="index.js" defer></script>
+  </head>
+  <body class="relative isolate flex min-h-screen min-w-[1000px] items-center justify-center bg-[#101714] font-sans text-[#f0fdf4] antialiased">
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#101714]">
+      <div class="absolute left-[calc(50%-400px)] top-[calc(50%-310px)] size-[440px] rounded-full bg-[#739d7b]/25 blur-[90px]"></div>
+      <div class="absolute left-[calc(50%+70px)] top-[calc(50%+20px)] size-[340px] rounded-full bg-[#b5cbb2]/15 blur-[80px]"></div>
+    </div>
+    <main class="w-[620px] rounded-[28px] border border-white/15 bg-[#19231e]/55 p-10 shadow-[0_30px_90px_#00000045,inset_0_1px_0_#ffffff14] backdrop-blur-2xl">
+      <header class="flex items-start justify-between">
+        <div aria-hidden="true" class="flex size-11 items-center justify-center rounded-xl bg-[#b5cbb2]/10 text-[#c5d9bd]">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="14" r="8" />
+            <path d="M12 10v4l2 2M9 2h6m-3 0v4m6 1 2-2" />
+          </svg>
+        </div>
+        <p
+          id="status"
+          role="status"
+          aria-live="polite"
+          class="rounded-full border border-[#c5d9bd]/15 bg-[#b5cbb2]/5 px-3 py-1.5 text-xs font-medium text-[#c5d9bd]"
+        >
+          Ready
+        </p>
+      </header>
+      <h1 class="mt-7 font-serif text-[40px] font-normal tracking-[-1px]">Stopwatch</h1>
+      <p class="mt-2 text-sm text-[#a4b9ad]">Make time for what matters.</p>
+
+      <div class="mt-9 border-y border-[#b5cbb2]/15 py-9">
+        <div id="timer" role="timer" aria-label="0 hours, 0 minutes, 0 seconds" class="grid grid-cols-[1fr_20px_1fr_20px_1fr] items-start">
+          <div class="flex flex-col items-center gap-4">
+            <span id="hours" class="font-mono text-[56px] font-light leading-none tracking-[-2px] tabular-nums text-[#edf3e8]">00</span>
+            <span class="text-[9px] font-medium tracking-[2px] text-[#9bad9e]">HOURS</span>
+          </div>
+          <span aria-hidden="true" class="text-center font-mono text-[40px] leading-[56px] text-[#5c7161]">:</span>
+          <div class="flex flex-col items-center gap-4">
+            <span id="minutes" class="font-mono text-[56px] font-light leading-none tracking-[-2px] tabular-nums text-[#edf3e8]">00</span>
+            <span class="text-[9px] font-medium tracking-[2px] text-[#9bad9e]">MINUTES</span>
+          </div>
+          <span aria-hidden="true" class="text-center font-mono text-[40px] leading-[56px] text-[#5c7161]">:</span>
+          <div class="flex flex-col items-center gap-4">
+            <span id="seconds" class="font-mono text-[56px] font-light leading-none tracking-[-2px] tabular-nums text-[#c5d9bd]">00</span>
+            <span class="text-[9px] font-medium tracking-[2px] text-[#9bad9e]">SECONDS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-[2fr_1fr_1fr] gap-3">
+        <button
+          id="start"
+          type="button"
+          class="h-12 cursor-pointer rounded-xl bg-[#b5cbb2] text-sm font-semibold text-[#102418] transition-colors enabled:hover:bg-[#c5d9bd] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c5d9bd] disabled:cursor-not-allowed disabled:opacity-35"
+        >
+          Start
+        </button>
+        <button
+          id="stop"
+          type="button"
+          disabled
+          class="h-12 cursor-pointer rounded-xl border border-white/10 bg-white/5 text-sm font-medium text-[#dcece2] transition-colors enabled:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c5d9bd] disabled:cursor-not-allowed disabled:opacity-35"
+        >
+          Pause
+        </button>
+        <button
+          id="reset"
+          type="button"
+          disabled
+          class="h-12 cursor-pointer rounded-xl border border-white/10 text-sm font-medium text-[#a4b9ad] transition-colors enabled:hover:bg-white/5 enabled:hover:text-[#f0fdf4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c5d9bd] disabled:cursor-not-allowed disabled:opacity-35"
+        >
+          Reset
+        </button>
+      </div>
+      <p class="mt-5 text-center text-xs text-[#8aa294]">A moment of focus. At your own pace.</p>
+    </main>
+  </body>
+</html>

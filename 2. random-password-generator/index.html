@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password generator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="index.js" defer></script>
+  </head>
+  <body class="flex min-h-screen min-w-[1000px] items-center justify-center bg-[#101b16] font-sans text-[#f0fdf4] antialiased">
+    <main class="w-[520px] rounded-3xl border border-white/10 bg-[#192b22] p-9 shadow-2xl">
+      <div aria-hidden="true" class="mb-6 flex size-11 items-center justify-center rounded-xl bg-[#4ade80]/15 text-[#86efac]">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <rect x="5" y="10" width="14" height="11" rx="3" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+        </svg>
+      </div>
+      <h1 class="text-[28px] font-semibold tracking-tight">Password generator</h1>
+      <p class="mt-2 text-sm text-[#a4b9ad]">A strong password. One click away.</p>
+
+      <label for="password" class="mt-8 block text-xs text-[#a4b9ad]">Your password</label>
+      <div class="mt-3 flex items-center gap-3 rounded-xl border border-white/10 bg-[#101b16] p-3 pl-4">
+        <input
+          id="password"
+          type="text"
+          readonly
+          spellcheck="false"
+          autocomplete="off"
+          class="min-w-0 flex-1 bg-transparent py-2 font-mono text-lg text-[#bbf7d0] focus-visible:outline-2 focus-visible:outline-[#86efac]"
+        />
+        <button
+          id="copy"
+          type="button"
+          class="rounded-lg bg-white/5 px-3 py-2 text-xs font-medium text-[#dcece2] hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#86efac]"
+        >
+          Copy
+        </button>
+      </div>
+      <p id="status" role="status" aria-live="polite" class="mt-3 min-h-5 text-xs text-[#a4b9ad]">Letters, numbers, and symbols included.</p>
+
+      <div class="mt-6 flex items-center justify-between">
+        <label for="length" class="text-sm text-[#dcece2]">Password length</label>
+        <output id="length-value" for="length" class="font-mono text-lg text-[#86efac]">16</output>
+      </div>
+      <input id="length" type="range" min="8" max="24" value="16" class="mt-4 w-full cursor-pointer accent-[#4ade80]" />
+      <div class="mt-1 flex justify-between text-xs text-[#8aa294]"><span>8</span><span>24</span></div>
+
+      <button
+        id="generate"
+        type="button"
+        class="mt-7 h-12 w-full cursor-pointer rounded-xl bg-[#4ade80] text-sm font-semibold text-[#102418] transition-colors hover:bg-[#86efac] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#86efac]"
+      >
+        Generate password
+      </button>
+      <p class="mt-5 text-center text-xs text-[#8aa294]">Generated in your browser. Never saved.</p>
+      <noscript><p class="mt-4 text-sm text-[#86efac]">Enable JavaScript to generate a password.</p></noscript>
+    </main>
+  </body>
+</html>
