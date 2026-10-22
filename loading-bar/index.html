@@ -8,8 +8,20 @@
     <script src="index.js" defer></script>
   </head>
 
-  <body class="grid place-items-center min-h-screen bg-[#190b10] text-[#fff5ee]">
+  <body class="min-h-screen min-w-[1000px] bg-[#190b10] font-sans text-[#fff5ee] antialiased">
+    <div class="mx-auto flex min-h-screen w-[920px] flex-col">
+      <header class="flex h-24 shrink-0 items-center justify-between border-b border-[#ff9299]/10">
+        <nav data-project-navigation aria-label="Project navigation">
+        <a href="../index.html" class="inline-flex items-center gap-2 rounded-full border border-[#ff9299]/15 bg-white/5 px-4 py-2.5 text-xs font-medium text-[#ff9299] transition-colors hover:border-[#ff9299]/35 hover:bg-[#ff9299]/10 hover:text-[#fff5ee] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff9299] motion-reduce:transition-none">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7" /></svg>
+          Back to projects
+        </a>
+      </nav>
+        <span class="text-[10px] font-medium uppercase tracking-[2.5px] text-[#ff9299]/65">The everyday collection / 01</span>
+      </header>
+      <div class="flex flex-1 items-center justify-center py-10">
     <main class="flex flex-col items-center justify-center">
+      
       <div class="mb-6 flex items-center gap-3 text-[10px] font-medium tracking-[3px] text-[#dfabb5]">
         <span class="h-px w-8 bg-[#af5266]"></span>LET’S GET YOU STARTED<span class="h-px w-8 bg-[#af5266]"></span>
       </div>
@@ -52,5 +64,7 @@
         </div>
       </section>
     </main>
+      </div>
+    </div>
   </body>
 </html>

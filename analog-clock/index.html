@@ -3,30 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f3ee" />
     <title>Analog Clock · A moment in time</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="index.js" defer></script>
   </head>
-
-  <body class="min-h-screen bg-[#f5f3ee] text-[#253b35]">
-    <main class="mx-auto flex min-h-screen flex-col items-center justify-center">
-      <p class="mb-8 text-xs font-semibold uppercase tracking-[3.5px] text-[#7b887c]">A moment in time</p>
-
-      <div class="rounded-full bg-[#e9e7df] p-4 shadow-[0_24px_70px_-25px_#52615660]">
-        <div id="clock" class="relative aspect-square w-[360px] rounded-full border border-[#d8dbd1] bg-[#fcfbf7] shadow-inner">
+  <body class="relative isolate min-h-screen min-w-[1000px] bg-[#f5f3ee] font-sans text-[#253b35] antialiased selection:bg-[#dbe4d6]">
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_45%,#ffffff_0%,#f5f3ee_65%)]"></div>
+    <div class="mx-auto flex min-h-screen w-[920px] flex-col">
+      <header class="flex h-24 shrink-0 items-center justify-between border-b border-[#253b35]/10">
+        <nav data-project-navigation aria-label="Project navigation">
+          <a href="../index.html" class="inline-flex items-center gap-2 rounded-full border border-[#253b35]/10 bg-white/60 px-4 py-2.5 text-xs font-medium text-[#52675c] transition-colors hover:border-[#253b35]/25 hover:bg-white hover:text-[#253b35] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#52675c]">
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7" /></svg>
+            Back to projects
+          </a>
+        </nav>
+        <span class="text-[10px] font-medium uppercase tracking-[2.5px] text-[#748174]">The everyday collection / 05</span>
+      </header>
+      <main class="flex flex-1 flex-col items-center justify-center py-10">
+        <p class="mb-3 flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[3px] text-[#7b887c]"><span aria-hidden="true" class="h-px w-7 bg-[#a8b29e]"></span>A moment in time<span aria-hidden="true" class="h-px w-7 bg-[#a8b29e]"></span></p>
+        <h1 class="font-serif text-[40px] leading-tight tracking-[-1px]">A quieter way to keep time.</h1>
+        <p class="mb-9 mt-3 text-sm text-[#748174]">Slow down. Let the seconds find their rhythm.</p>
+      <div class="relative rounded-full border border-white/80 bg-gradient-to-br from-[#faf9f5] via-[#e5e3da] to-[#d7d9cf] p-4 shadow-[0_30px_55px_-20px_#344a3840,inset_0_2px_3px_#ffffff]">
+        <div id="clock" class="relative aspect-square w-[360px] rounded-full border border-[#d8dbd1] bg-[#fcfbf7] shadow-[inset_0_3px_12px_#253b3510,0_0_0_1px_#ffffff80]">
           <div id="markers" class="absolute inset-0"></div>
           <div id="numbers" class="absolute inset-0 font-serif text-xl sm:text-2xl"></div>
 
           <p class="absolute left-1/2 top-[28%] -translate-x-1/2 text-[9px] font-semibold uppercase tracking-[3px] text-[#8f998a]">Swiss</p>
 
-          <div id="hour-hand" class="absolute bottom-1/2 left-1/2 z-10 h-[27%] w-[7px] origin-bottom -translate-x-1/2 rounded-full bg-[#253b35]"></div>
-          <div id="minute-hand" class="absolute bottom-1/2 left-1/2 z-20 h-[34%] w-[4px] origin-bottom -translate-x-1/2 rounded-full bg-[#253b35]"></div>
+          <div id="hour-hand" class="absolute bottom-1/2 left-1/2 z-10 h-[27%] w-[7px] origin-bottom -translate-x-1/2 rounded-full bg-[#253b35] shadow-[1px_3px_3px_#253b3520]"></div>
+          <div id="minute-hand" class="absolute bottom-1/2 left-1/2 z-20 h-[34%] w-[4px] origin-bottom -translate-x-1/2 rounded-full bg-[#253b35] shadow-[1px_3px_3px_#253b3520]"></div>
           <div id="second-hand" class="absolute bottom-1/2 left-1/2 z-30 h-[39%] w-[2px] origin-bottom -translate-x-1/2 rounded-full bg-[#c47e57]">
             <span class="absolute top-full h-6 w-full bg-[#c47e57]"></span>
           </div>
           <div class="absolute left-1/2 top-1/2 z-40 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c47e57] ring-4 ring-[#fcfbf7]"></div>
         </div>
       </div>
-    </main>
+        <div class="mt-8 flex items-center gap-2 rounded-full border border-[#253b35]/10 bg-white/50 px-4 py-2 text-[10px] font-medium tracking-[1px] text-[#657666]">
+          <span aria-hidden="true" class="size-1.5 rounded-full bg-[#7e9475]"></span>
+          YOUR LOCAL TIME
+        </div>
+        <noscript><p class="mt-4 text-sm text-[#657666]">Enable JavaScript to display the current time.</p></noscript>
+      </main>
+      <footer class="flex h-16 shrink-0 items-center justify-between border-t border-[#253b35]/10 text-[10px] text-[#748174]"><span>Every second, thoughtfully measured.</span><span class="font-mono tracking-[2px]">ANALOG / LIVE</span></footer>
+    </div>
   </body>
 </html>
