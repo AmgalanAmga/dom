@@ -22,6 +22,7 @@ const renderProgress = (percentage) => {
 
 const updateProgress = (timestamp) => {
   if (startTime === null) startTime = timestamp;
+
   const percentage = Math.min(((timestamp - startTime) / LOADING_DURATION_MS) * 100, 100);
   renderProgress(percentage);
 
