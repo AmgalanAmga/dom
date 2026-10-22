@@ -30,7 +30,6 @@ const families = [
   { name: "fuchsia", hue: 292, saturation: 82 },
 ];
 
-const feedbackTimers = new WeakMap();
 let selectedFamilies = ["red", "amber", "emerald", "sky", "violet", "pink"].map((name) => families.find((family) => family.name === name));
 
 const hslToHex = (hue, saturation, light) => {
