@@ -32,15 +32,16 @@ for (let hour = 1; hour <= 12; hour++) {
 
 const updateClock = () => {
   const now = new Date();
-  const hours = now.getHours();
-  const minutes = now.getMinutes();
-  const seconds = now.getSeconds();
+  const ms = now.getMilliseconds();
+  const seconds = now.getSeconds() + ms / 1000;
+  const minutes = now.getMinutes() + seconds / 60;
+  const hours = (now.getHours() % 12) + minutes / 60;
 
-  hourHand.style.transform = `rotate(${(hours % 12) * 30 + minutes * 0.5 + seconds / 120}deg)`;
-  minuteHand.style.transform = `rotate(${minutes * 6 + seconds * 0.1}deg)`;
+  hourHand.style.transform = `rotate(${hours * 30}deg)`;
+  minuteHand.style.transform = `rotate(${minutes * 6}deg)`;
   secondHand.style.transform = `rotate(${seconds * 6}deg)`;
 
-  setTimeout(updateClock, 1000);
+  requestAnimationFrame(updateClock);
 };
 
 updateClock();

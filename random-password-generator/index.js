@@ -37,8 +37,8 @@ lengthInput.addEventListener("input", () => {
 
 generateButton.addEventListener("click", generatePassword);
 
-copyButton.addEventListener("click", async () => {
-  await navigator.clipboard.writeText(passwordInput.value);
+copyButton.addEventListener("click", () => {
+  navigator.clipboard.writeText(passwordInput.value);
 
   copyButton.textContent = "Copied!";
   statusElement.textContent = "Password copied to clipboard.";

@@ -96,15 +96,19 @@ const renderPalettes = () => {
 };
 
 shufflePalettes.addEventListener("click", () => {
-  const shuffled = [...families];
+  const remaining = [...families];
+  selectedFamilies = [];
 
-  for (let index = shuffled.length - 1; index > 0; index--) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+  for (let i = 0; i < 6; i++) {
+    const randomIndex = Math.floor(Math.random() * remaining.length);
+
+    selectedFamilies.push(remaining[randomIndex]);
+
+    remaining.splice(randomIndex, 1);
   }
 
-  selectedFamilies = shuffled.slice(0, 6);
   renderPalettes();
+
   statusElement.textContent = "6 palettes · 60 shades. Click to copy a HEX background color.";
 });
 

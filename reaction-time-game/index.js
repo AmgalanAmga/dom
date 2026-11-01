@@ -5,6 +5,7 @@ const hintEl = document.querySelector("#hint");
 const lastEl = document.querySelector("#last");
 const bestEl = document.querySelector("#best");
 const statusEl = document.querySelector("#status");
+
 let state = "idle";
 let timeoutId;
 let readyAt = 0;
@@ -51,18 +52,3 @@ const handleAction = () => {
 };
 
 targetEl.addEventListener("click", handleAction);
-// Use keydown to measure a keypress instead of waiting for key release.
-targetEl.addEventListener("keydown", (event) => {
-  if (event.key === " " || event.key === "Enter") {
-    event.preventDefault();
-    if (!event.repeat) handleAction();
-  }
-});
-// Cancel attempts when the player leaves the tab.
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden && (state === "waiting" || state === "ready")) {
-    clearTimeout(timeoutId);
-    state = "idle";
-    showPanel("bg-zinc-800", "text-zinc-100", "↻", "Round cancelled", "Click to start a fresh attempt");
-  }
-});
